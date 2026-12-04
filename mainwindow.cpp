@@ -7,7 +7,6 @@
 
 #include <iostream>
 #include "userdata.h"
-#include "mousetracker.h"
 #include "imagelabel.h"
 
 MainWindow::MainWindow(QWidget *parent)
@@ -16,9 +15,8 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
-    // set user data and mouse tracker
+    // set user data
     UserData user_data;
-    MouseTracker mouse_tracker;
 
     // set label
     QLabel *label = new QLabel(ui->centralwidget);
