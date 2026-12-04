@@ -4,10 +4,11 @@
 #include "QLabel"
 #include "QCheckBox"
 #include "QVBoxLayout"
-#include "QImage"
 
 #include <iostream>
 #include "userdata.h"
+#include "mousetracker.h"
+#include "imagelabel.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -15,8 +16,10 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
 
-    // set user data
+    // set user data and mouse tracker
     UserData user_data;
+    MouseTracker mouse_tracker;
+
     // set label
     QLabel *label = new QLabel(ui->centralwidget);
     label->setFrameStyle(QFrame::Panel | QFrame::Sunken);
@@ -39,14 +42,8 @@ MainWindow::MainWindow(QWidget *parent)
         }
     );
     // set Image
-    QImage image(100, 100, QImage::Format_RGB32);
-    
-    QRgb value; 
-    value = qRgb(189, 149, 39); // 0xffbd9527
-    image.fill(value);
+    QLabel *imageLabel = new ImageLabel; // necessary to put image in label so that I can add the label to the layout as a widget
 
-    QLabel *imageLabel = new QLabel; // necessary to put image in label so that I can add the label to the layout as a widget
-    (*imageLabel).setPixmap(QPixmap::fromImage(image));
     // set layout
     QVBoxLayout *layout = new QVBoxLayout(ui->centralwidget);
     layout->addWidget(label);

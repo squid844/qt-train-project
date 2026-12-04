@@ -16,6 +16,10 @@ qt_add_executable(qt_test_project
     mainwindow.ui
     userdata.cpp
     userdata.h
+    mousetracker.cpp
+    mousetracker.h
+    imagelabel.cpp
+    imagelabel.h
 )
 
 target_link_libraries(qt_test_project PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
