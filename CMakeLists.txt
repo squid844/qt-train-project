@@ -18,6 +18,8 @@ qt_add_executable(qt_test_project
     userdata.h
     imagelabel.cpp
     imagelabel.h
+    colorselector.cpp
+    colorselector.h
 )
 
 target_link_libraries(qt_test_project PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)

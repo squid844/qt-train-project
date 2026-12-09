@@ -1,13 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 
-#include "QLabel"
-#include "QCheckBox"
-#include "QVBoxLayout"
 
-#include <iostream>
-#include "userdata.h"
-#include "imagelabel.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -39,8 +33,6 @@ MainWindow::MainWindow(QWidget *parent)
             qDebug() << user_data.selected_color;
         }
     );
-    // set Image
-    QLabel *imageLabel = new ImageLabel; // necessary to put image in label so that I can add the label to the layout as a widget
 
     // set layout
     QVBoxLayout *layout = new QVBoxLayout(ui->centralwidget);
@@ -52,4 +44,12 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::keyPressEvent(QKeyEvent *event) {
+    // r key pressed
+    if (event->key() == 82) {
+        qDebug() << "KeyEvent : clearing drawing zone";
+        imageLabel->clear();
+    }
 }
