@@ -4,8 +4,11 @@
 class ColorSelector : public ImageLabel {
 public:
     QRgb selectedColor;
-    ColorSelector() : ImageLabel(){
-        selectedColor = qRgb(0, 0, 0);
-    }
-
+    ColorSelector();
+    void clear();
+    int colorFormula(int comp, int &i, int &j);
+protected:
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
 };

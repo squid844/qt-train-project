@@ -35,10 +35,15 @@ MainWindow::MainWindow(QWidget *parent)
     );
 
     // set layout
-    QVBoxLayout *layout = new QVBoxLayout(ui->centralwidget);
-    layout->addWidget(label);
-    layout->addWidget(checkbox);
-    layout->addWidget(imageLabel);
+    QHBoxLayout *layoutH = new QHBoxLayout(ui->centralwidget);
+    QVBoxLayout *layoutV = new QVBoxLayout(ui->centralwidget);
+    
+    layoutV->addWidget(label);
+    layoutV->addWidget(checkbox);
+    layoutV->addWidget(colorSelector);
+    
+    layoutH->addLayout(layoutV);
+    layoutH->addWidget(imageLabel);
 }
 
 MainWindow::~MainWindow()

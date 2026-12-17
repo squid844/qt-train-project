@@ -1,6 +1,8 @@
 #include "imagelabel.h"
 
 ImageLabel::ImageLabel(QWidget *parent) : QLabel(parent) {
+    image = QImage(200, 200, QImage::Format_RGB32);
+    value = qRgb(200, 200, 200);
     setMouseTracking(true);
     clear();
     setAlignment(Qt::AlignTop);
@@ -34,10 +36,9 @@ void ImageLabel::update() {
 }
 
 void ImageLabel::clear() {
-    qDebug() << "iii";
     for (int i = 0; i < image.width(); ++i) {
         for (int j = 0; j < image.height(); ++j) {
-            image.setPixel(i, j, value);
+            image.setPixel(i, j, qRgb(value.red(), value.green(), value.blue()));
         }
     }
     //image.fill(value);

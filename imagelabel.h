@@ -9,8 +9,8 @@
 
 class ImageLabel : public QLabel {
 public:
-    QImage image = QImage(200, 200, QImage::Format_RGB32);
-    QRgb value = qRgb(200, 200, 200);
+    QImage image;
+    QColor value;
     bool mousePressed = false;
 
     ImageLabel(QWidget *parent = nullptr);

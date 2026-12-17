@@ -8,6 +8,7 @@
 #include <iostream>
 #include "userdata.h"
 #include "imagelabel.h"
+#include "colorselector.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -21,6 +22,7 @@ class MainWindow : public QMainWindow
 
 public:
    ImageLabel *imageLabel = new ImageLabel;
+   ColorSelector *colorSelector = new ColorSelector;
    explicit MainWindow(QWidget *parent = nullptr);
    ~MainWindow();
 
